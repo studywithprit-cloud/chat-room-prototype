@@ -1,3 +1,10 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+body {margin:0; background:#122033; font-family:system-ui,sans-serif}
+button, input {font:inherit; padding:.6rem .8rem; border-radius:.45rem;}
+button {cursor:pointer; background:#2256ae; color:white;}
+button:disabled {opacity:.6}
+input {border:1px solid #778ba2; min-width:0; max-width:100%;}
+a {color:#124692; text-decoration:underline;}

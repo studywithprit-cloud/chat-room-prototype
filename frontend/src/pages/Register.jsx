@@ -14,7 +14,7 @@ export default function Register() {
       await axios.post('http://localhost:5000/api/auth/register', { username, email, password });
       navigate('/login');
     } catch (err) {
-      alert('Registration failed: ' + err.response.data.message);
+      alert('Registration failed: ' + (err.response?.data?.message || 'Server unavailable'));
     }
   };
 

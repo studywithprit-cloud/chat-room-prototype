@@ -1,22 +1,16 @@
-import React, { createContext, useContext, useEffect, useRef } from 'react';
-import { io } from 'socket.io-client';
-
-const SocketContext = createContext();
-
-export const useSocket = () => useContext(SocketContext);
-
-export const SocketProvider = ({ children }) => {
-  const socket = useRef(null);
-
-  useEffect(() => {
-    socket.current = io('http://localhost:5000');
-
-    return () => socket.current.disconnect();
-  }, []);
-
-  return (
-    <SocketContext.Provider value={socket.current}>
-      {children}
-    </SocketContext.Provider>
-  );
-};
+import {createContext,useContext,useEffect,useState} from "react";
+import {io} from "socket.io-client";
+import {useAuth} from "./AuthContext";
+const Context=createContext(null);
+export const useSocket=()=>useContext(Context);
+export function SocketProvider({children}){
+  const {token}=useAuth();
+  const [socket,setSocket]=useState(null);
+  useEffect(()=>{
+    if(!token) return;
+    const client=io("http://localhost:5000",{auth:{token}});
+    setSocket(client);
+    return ()=>{client.disconnect();setSocket(null);};
+  },[token]);
+  return <Context.Provider value={socket}>{children}</Context.Provider>;
+}

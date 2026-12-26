@@ -1,36 +1,5 @@
-# Chat Room Prototype
+# Shared lobby
 
-A browser chat prototype with separate login, registration and chat views.
+Run two local terminals on Node 22. In backend run npm ci and npm test. Set MONGO_URI to a local MongoDB database and JWT_SECRET to a private random secret before npm start. In frontend run npm ci and npm run dev on localhost port 5173. Open two browser profiles and register fictional users. Each authenticated user can read all messages in this single lobby.
 
-**React · Vite · Express · Socket.IO**
-
-## How it works
-
-The frontend supplies routing and a socket context. The backend contains user models and authentication routes that expect a MongoDB connection.
-
-## Run locally
-
-Use Node.js 22 to run the frontend.
-
-```powershell
-cd frontend
-npm ci
-npm run dev
-```
-
-## What to check
-
-Open the login and registration views. Trace the socket provider and API calls before connecting a test backend.
-
-## Verification
-
-Run from the project root.
-
-```powershell
-cd frontend
-npm run build
-```
-
-## Scope and limitations
-
-The backend dependency manifest is missing. Reconstruct it from the imports, set `MONGO_URI` and `JWT_SECRET`, and test account isolation before enabling real conversations.
+The backend test uses real loopback sockets with a simulated account lookup. It checks rejected unauthenticated sessions, empty messages and server-selected display names. Sessions expire after two hours. The client retains up to 100 messages in memory. Sign out on shared devices. This local prototype has no moderation or public hosting controls.

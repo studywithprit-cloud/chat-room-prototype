@@ -16,7 +16,7 @@ export default function Login() {
       login(res.data.user, res.data.token);
       navigate('/');
     } catch (err) {
-      alert('Login failed: ' + err.response.data.message);
+      alert('Login failed: ' + (err.response?.data?.message || 'Server unavailable'));
     }
   };
 
