@@ -28,7 +28,10 @@ function createServer(secret, lookup=id=>User.findById(id).select("username")) {
     socket.on("send-message",payload=>{
       if (socket.data.expires <= Date.now()/1000) return socket.disconnect();
       const text = typeof payload?.text === "string" ? payload.text.trim() : "";
-      if (!text || text.length>1000) return;
+      if (!text || text.length>1000) {
+        socket.emit("message-error","Enter 1 to 1000 characters.");
+        return;
+      }
       io.emit("receive-message",{username:socket.data.name,text});
     });
     const timer = setTimeout(()=>socket.disconnect(), Math.max(0,socket.data.expires*1000-Date.now()));

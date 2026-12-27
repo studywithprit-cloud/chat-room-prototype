@@ -21,7 +21,9 @@ test("lobby uses authenticated display names and rejects unsigned clients",{time
   const a=connect("Sam"), b=connect("Jo");
   await Promise.all([once(a,"connect"),once(b,"connect")]);
   const incoming=once(b,"receive-message");
+  const rejected=once(a,"message-error");
   a.emit("send-message",{text:" "});
+  assert.match((await rejected)[0], /1000/);
   a.emit("send-message",{text:" hi ",username:"Jo"});
   assert.deepEqual((await incoming)[0],{username:"Sam",text:"hi"});
 });
