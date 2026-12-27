@@ -8,6 +8,7 @@ const User = require("./models/User");
 function createServer(secret, lookup=id=>User.findById(id).select("username")) {
   if (!secret) throw new Error("JWT_SECRET is required");
   const app = express();
+  app.locals.signingKey = secret;
   const origin = process.env.FRONTEND_ORIGIN || "http://localhost:5173";
   app.use(cors({origin}));
   app.use(express.json({limit:"16kb"}));

@@ -11,6 +11,8 @@ export default function ChatRoom(){
   const [messages,setMessages]=useState([]);
   useEffect(()=>{
     setMessages([]);
+    setOnline(false);
+    setText("");
     if(!socket) return;
     const sync=()=>setOnline(socket.connected);
     const receive=m=>setMessages(old=>[...old.slice(-99),m]);

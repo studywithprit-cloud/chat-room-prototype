@@ -7,3 +7,5 @@ The backend test uses real loopback sockets with a simulated account lookup. It 
 ## Report rejected lobby messages to the sender
 
 Clients can listen for message-error when the lobby rejects an empty message or one over 1,000 characters.
+
+Sign in again after updating from an earlier build. The lobby now stores one session record. If browser storage is blocked, the session lasts until reload.

@@ -42,3 +42,20 @@ test("registration omits password material",async t=>{
   assert.equal(res.status,201);
   assert.deepEqual(await res.json(),{id:"42",username:"Pat"});
 });
+
+test("login uses the key configured for this lobby",async t=>{
+  const hash=await require("bcryptjs").hash("local-example",4);
+  t.mock.method(require("./models/User"),"findOne",async()=>({_id:"test",password:hash,username:"Jo"}));
+  const key=require("node:crypto").randomUUID();
+  const server=require("./server")(key);
+  server.listen(0,"127.0.0.1");
+  await once(server,"listening");
+  t.after(()=>server.close());
+  const post=(path,body)=>fetch("http://127.0.0.1:"+server.address().port+"/api/auth/"+path,{
+    method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)});
+  const credentials={email:"jo@example.org",password:"local-example"};
+  assert.equal((await post("register/",credentials)).status,400);
+  const reply=await post("login",credentials);
+  assert.equal(reply.status,200);
+  assert.equal(jwt.verify((await reply.json()).token,key).id,"test");
+});

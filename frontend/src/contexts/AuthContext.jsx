@@ -5,23 +5,26 @@ const AuthContext = createContext();
 export const useAuth = () => useContext(AuthContext);
 
 export function AuthProvider({ children }) {
-  const [user, setUser] = useState(() => {
-    try { return JSON.parse(localStorage.getItem("user")); } catch { return null; }
+  const [session, setSession] = useState(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem("lobby.session"));
+      if (saved?.user?.username && saved?.token) return saved;
+    } catch { /* Continue in memory if storage is unavailable. */ }
+    return {};
   });
-  const [token, setToken] = useState(() => localStorage.getItem("token"));
-
+  const {user, token} = session;
   const login = (user, token) => {
-    setUser(user);
-    setToken(token);
-    localStorage.setItem("user", JSON.stringify(user));
-    localStorage.setItem("token", token);
+    setSession({user, token});
+    try { localStorage.setItem("lobby.session", JSON.stringify({user, token})); }
+    catch { /* This login lasts until reload. */ }
   };
-
   const logout = () => {
-    setUser(null);
-    setToken(null);
-    localStorage.removeItem("token");
-    localStorage.removeItem("user");
+    setSession({});
+    try {
+      localStorage.removeItem("lobby.session");
+      localStorage.removeItem("user");
+      localStorage.removeItem("token");
+    } catch { /* Storage is blocked. */ }
   };
 
   return (
